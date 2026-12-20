@@ -101,8 +101,16 @@
     "icono": "assets/img/meribot-avatar.png",
     "imagenes": [
       {
-        "src": "assets/img/meriwa.jpg",
-        "alt": "Informe del estado de una sucursal enviado por MeriWA, con el nombre anonimizado"
+        "src": "assets/img/meriwa-chat.png",
+        "alt": "Consulta del estado de una sucursal por WhatsApp, con el nombre anonimizado"
+      },
+      {
+        "src": "assets/img/meriwa-informe-1.jpg",
+        "alt": "Informe web de la sucursal: conectividad, tiempo encendido y temperatura"
+      },
+      {
+        "src": "assets/img/meriwa-informe-2.jpg",
+        "alt": "Informe web de la sucursal: estado de los enlaces principal y secundario"
       }
     ]
   },
