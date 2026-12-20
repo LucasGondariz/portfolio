@@ -30,6 +30,7 @@ Público: recruiters y clientes. Tiene que entenderse en 30 segundos qué hace L
 - El log del inicio es un replay de eventos anonimizados y debe estar rotulado así; no presentarlo como telemetría real.
 - Cada logro necesita una cifra confirmada por Lucas. No inventar métricas.
 - Español rioplatense, tono profesional y concreto.
+- Mensajes de commit neutros y descriptivos del cambio visible ("Actualiza experiencia", "Ajusta estilos"). Nunca mencionar clientes, bancos, empleadores anteriores ni qué se ocultó o anonimizó: el historial es público.
 
 ## Revisión
 
