@@ -57,7 +57,7 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 .hero__rol { color: var(--ok); font-weight: 600; font-size: 18px; margin: 12px 0 0; }
 .hero__resumen { color: var(--muted); font-size: 18px; max-width: 540px; margin: 16px 0 0; }
 .hero__ubicacion { color: var(--muted); font-size: 13px; margin: 22px 0 0; }
-.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--border); background: var(--surface); color: var(--text); transition: transform .15s, border-color .15s, background .15s; }
 .btn:hover { transform: translateY(-2px); border-color: #334155; }
