@@ -56,6 +56,8 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 .hero h1 { font-size: clamp(40px, 6vw, 60px); letter-spacing: -.02em; }
 .hero__rol { color: var(--ok); font-weight: 600; font-size: 18px; margin: 12px 0 0; }
 .hero__resumen { color: var(--muted); font-size: 18px; max-width: 540px; margin: 16px 0 0; }
+.hero__resumen--corto, .swipe-hint, .chip-more { display: none; }
+.job__det > summary { display: none; }
 .hero__ubicacion { color: var(--muted); font-size: 13px; margin: 22px 0 0; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
@@ -220,8 +222,12 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
   .cases, .logros, .bloques, .modulos, .caso__top { grid-template-columns: 1fr; }
   .skills { grid-template-columns: repeat(2, 1fr); }
   .job { grid-template-columns: 1fr; gap: 8px; }
-  .nav { display: none; }
+  .topbar__inner { flex-wrap: wrap; height: auto; padding: 10px 0 0; row-gap: 6px; }
   .toplinks { margin-left: auto; }
+  .nav { order: 3; width: 100%; margin: 0; gap: 20px; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: none; font-size: 13.5px; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { white-space: nowrap; }
+  html { scroll-padding-top: 104px; }
 }
 @media (max-width: 520px) {
   .skills { grid-template-columns: 1fr; }
@@ -240,3 +246,99 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
   .hero__net .pkt { display: none; }
 }
 @media (max-width: 900px) { .hero__net { display: none; } }
+
+/* ===== Mobile vertical ===== */
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .wrap { width: min(1120px, 100% - 32px); }
+  .section { padding: 36px 0; }
+  .section__head { margin-bottom: 18px; }
+  .section h2 { font-size: 26px; }
+
+  /* Hero */
+  .hero { gap: 28px; padding: 32px 0 20px; }
+  .hero h1 { font-size: 38px; }
+  .hero__rol { font-size: 15px; margin-top: 8px; }
+  .has-corto .hero__resumen--largo { display: none; }
+  .has-corto .hero__resumen--corto { display: block; }
+  .hero__resumen { font-size: 16px; margin-top: 12px; }
+  .hero__cta { margin-top: 20px; gap: 10px; }
+  .hero__cta .btn { justify-content: center; padding: 12px 14px; font-size: 14.5px; }
+  .hero__cta .btn--primary { flex: 1; }
+  .hero__ubicacion { margin-top: 14px; }
+
+  /* Panel: tres cifras en fila y log corto */
+  .kpis { grid-template-columns: 1fr; }
+  .kpis li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 14px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .kpis li:last-child { border-bottom: 0; }
+  .kpis strong { font-size: 15px; }
+  .kpis span { font-size: 12.5px; margin: 0; text-align: right; }
+
+  /* Las cifras del panel ya cubren los logros en mobile */
+  #logros, .nav a[href="#logros"], .nav a[href="./#logros"] { display: none; }
+  .panel__head { padding: 10px 12px; font-size: 12px; }
+  .log__head { padding: 8px 12px 0; font-size: 11px; }
+  .log__lines { height: 74px; padding: 6px 12px 10px; font-size: 11.5px; }
+  .log__lines time { display: none; }
+
+  /* Implementaciones: carrusel horizontal */
+  .swipe-hint { display: block; font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+  .cases { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 4px 16px 14px; scrollbar-width: none; }
+  .cases::-webkit-scrollbar { display: none; }
+  .case { flex: 0 0 84%; scroll-snap-align: center; padding: 18px; gap: 10px; }
+  .case__thumb { width: calc(100% + 36px); margin: -18px -18px 4px; }
+  .case h3 { font-size: 21px; }
+  .case__sub ~ p:not(.case__sub) { display: none; }
+  .case__impact { font-size: 12px; }
+  .chips--limit li:nth-child(n+4):not(.chip-more) { display: none; }
+  .chip-more { display: inline-block; color: var(--ok) !important; }
+  .case:hover { transform: none; }
+
+  /* Logros: filas compactas */
+  .logros { gap: 10px; }
+  .logros li { display: grid; grid-template-columns: 118px 1fr; align-items: center; gap: 12px; padding: 14px 16px; }
+  .logros strong { font-size: 15px; }
+  .logros h3 { margin: 0; font-size: 14px; }
+  .logros p { display: none; }
+
+  /* Experiencia: logros plegados */
+  .job { padding: 18px; }
+  .job h3 { font-size: 18px; }
+  .job__resumen { margin: 6px 0 10px; }
+  .job__det > summary { display: list-item; cursor: pointer; color: var(--ok); font-size: 13px; padding: 6px 0; }
+  .job__det[open] > summary { margin-bottom: 6px; }
+  .job ul.items { margin-bottom: 12px; }
+  .job ul.items li { font-size: 14.5px; }
+  .job + .job { margin-top: 12px; }
+
+  /* Skills como chips */
+  .skills { grid-template-columns: 1fr; gap: 12px; }
+  .skill { padding: 16px; }
+  .skill ul { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill li { border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; font-size: 13px; }
+  .formacion li { flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; padding: 14px 16px; }
+
+  /* Contacto y pie */
+  .contacto { padding: 44px 0; }
+  .contacto__links { flex-direction: column; align-items: stretch; margin-top: 28px; }
+  .contacto__links .btn { justify-content: center; }
+  .footer { flex-direction: column; align-items: center; text-align: center; }
+
+  /* Página de implementación */
+  .caso { padding-top: 24px; }
+  .caso__top { gap: 20px; margin-top: 16px; }
+  .caso h1 { font-size: 30px; }
+  .caso__icono { width: 44px; height: 44px; border-radius: 11px; }
+  .caso__sub { font-size: 16px; }
+  .caso__resumen { font-size: 16px; }
+  .galeria__thumbs button { flex: 1 1 0; width: auto; min-width: 0; }
+  .flujo { flex-direction: column; gap: 0; margin: 20px 0; }
+  .flujo li { flex-direction: column; align-items: stretch; }
+  .flujo .nodo { max-width: none; padding: 12px 14px; }
+  .flujo .flecha { transform: none; width: 2px; height: 18px; margin: 0 0 0 22px; }
+  .flujo .flecha::after { top: 0; left: -2px; animation-name: viajeV; }
+  .bloques, .modulos { gap: 12px; margin: 16px 0; }
+  .bloque { padding: 16px; }
+  .bloque p { font-size: 15px; }
+}
+@keyframes viajeV { 0% { top: 0; opacity: 1; } 12% { top: calc(100% - 6px); opacity: 1; } 13%, 100% { top: calc(100% - 6px); opacity: 0; } }

@@ -16,7 +16,12 @@
     }
   }
 
-  const chips = (items) => `<ul class="chips">${(items || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
+  const chips = (items, max) => {
+    const list = items || [];
+    const extra = max && list.length > max ? `<li class="chip-more">+${list.length - max}</li>` : "";
+    return `<ul class="chips${max ? " chips--limit" : ""}">${list.map((t) => `<li>${esc(t)}</li>`).join("")}${extra}</ul>`;
+  };
+  const esMobile = () => window.matchMedia("(max-width: 640px)").matches;
 
   function bindPerfil(p) {
     document.querySelectorAll("[data-bind]").forEach((el) => {
@@ -25,6 +30,7 @@
     });
     const badge = $("badge");
     if (badge && p.badge) { badge.textContent = p.badge; badge.hidden = false; }
+    if (p.resumen_corto) document.body.classList.add("has-corto");
 
     const links = [
       p.linkedin && `<a href="${esc(p.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>`,
@@ -136,7 +142,7 @@
         <p class="case__sub">${esc(c.subtitulo)}</p>
         <p>${esc(c.resumen)}</p>
         ${c.impacto ? `<span class="case__impact">impacto: ${esc(c.impacto)}</span>` : ""}
-        ${chips(c.stack)}
+        ${chips(c.stack, 3)}
         <span class="case__open">Abrir →</span>
       </a>`).join("");
 
@@ -150,8 +156,8 @@
         <div>
           <h3>${esc(j.rol)} <span>· ${esc(j.empresa)}</span></h3>
           ${j.resumen ? `<p class="job__resumen">${esc(j.resumen)}</p>` : ""}
-          ${(j.logros || []).length ? `<ul class="items">${j.logros.map((x) => `<li><b>${esc(x.titulo)}:</b> ${esc(x.texto)}</li>`).join("")}</ul>` : ""}
-          ${(j.stack || []).length ? chips(j.stack) : ""}
+          ${(j.logros || []).length ? `<details class="job__det"${esMobile() ? "" : " open"}><summary class="mono">Ver logros (${j.logros.length})</summary><ul class="items">${j.logros.map((x) => `<li><b>${esc(x.titulo)}:</b> ${esc(x.texto)}</li>`).join("")}</ul></details>` : ""}
+          ${(j.stack || []).length ? chips(j.stack, 3) : ""}
         </div></li>`;
     }).join("");
 
