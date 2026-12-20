@@ -141,8 +141,8 @@
       dots.forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false"));
       num.textContent = i + 1;
     };
-    let raf = 0;
-    pista.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(marcar); }, { passive: true });
+    pista.addEventListener("scroll", marcar, { passive: true });
+    window.addEventListener("resize", marcar);
     dots.forEach((d, k) => d.addEventListener("click", () => {
       const c = cards[k];
       pista.scrollTo({ left: c.offsetLeft - (pista.clientWidth - c.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
