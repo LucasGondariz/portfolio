@@ -76,6 +76,44 @@
     setInterval(paso, 2200);
   }
 
+  // Red de fondo del hero: nodos tenues y algunos paquetes que viajan por los enlaces
+  function redFondo() {
+    const el = $("net");
+    if (!el) return;
+    const N = [[60,70],[190,40],[330,90],[470,50],[600,110],[120,200],[260,230],[420,200],[560,250],[80,330],[220,360],[380,340],[520,370],[650,320]];
+    const L = [[0,1],[1,2],[2,3],[3,4],[0,5],[1,6],[2,6],[3,7],[4,8],[5,6],[6,7],[7,8],[5,9],[6,10],[7,11],[8,12],[9,10],[10,11],[11,12],[12,13],[8,13]];
+    const on = new Set([2, 7, 11]);
+    const lines = L.map(([a, b]) => `<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}"/>`).join("");
+    const nodes = N.map(([x, y], i) => `<circle class="n${on.has(i) ? " n--on" : ""}" cx="${x}" cy="${y}" r="${on.has(i) ? 3.5 : 2.5}" style="animation-delay:${i * .4}s"/>`).join("");
+    const rutas = [[1, 2], [6, 7], [10, 11], [3, 7], [8, 12]];
+    const pkts = reduceMotion ? "" : rutas.map(([a, b], i) =>
+      `<circle class="pkt" r="2"><animateMotion dur="${3 + i * .7}s" begin="${i * 1.3}s" repeatCount="indefinite" path="M${N[a][0]},${N[a][1]} L${N[b][0]},${N[b][1]}"/></circle>`).join("");
+    el.innerHTML = `<svg viewBox="0 0 700 420" preserveAspectRatio="xMidYMid slice">${lines}${nodes}${pkts}</svg>`;
+  }
+
+  // Aparición suave al entrar en pantalla, con un leve escalonado entre hermanos
+  function revelar(selector) {
+    const els = document.querySelectorAll(selector);
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    els.forEach((el) => {
+      el.classList.add("reveal");
+      el.style.setProperty("--i", [...el.parentElement.children].indexOf(el) % 4);
+    });
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    els.forEach((el) => io.observe(el));
+  }
+
+  // Brillo que sigue al mouse en las tarjetas de implementaciones
+  function brillo() {
+    document.querySelectorAll(".case").forEach((c) => c.addEventListener("pointermove", (e) => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      c.style.setProperty("--my", `${e.clientY - r.top}px`);
+    }));
+  }
+
   async function home() {
     const [perfil, impl, logros, exp, skills, eventos] = await Promise.all([
       cargar("perfil", {}), cargar("implementaciones", []), cargar("logros", []),
@@ -86,8 +124,9 @@
 
     const ls = visibles(logros);
     $("kpis").innerHTML = ls.filter((l) => l.hero).slice(0, 3)
-      .map((l) => `<li><strong>${esc(l.cifra)}</strong><span>${esc(l.titulo)}</span></li>`).join("");
+      .map((l, i) => `<li style="--i:${i}"><strong>${esc(l.cifra)}</strong><span>${esc(l.titulo)}</span></li>`).join("");
     logReplay(eventos);
+    redFondo();
 
     $("implementaciones").innerHTML = visibles(impl).map((c, i) => `
       <a class="case" href="caso.html?id=${encodeURIComponent(c.id)}">
@@ -122,6 +161,9 @@
       const cls = /complet|finaliz|obtenid/i.test(e) ? "estado--ok" : /curso/i.test(e) ? "" : "estado--neutral";
       return `<li><span><b>${esc(f.titulo)}</b> · ${esc(f.institucion)}</span><span class="estado ${cls}">${esc(e)}</span></li>`;
     }).join("");
+
+    brillo();
+    revelar(".section__head, .case, .logros li, .job, .skill, .formacion li, .contacto > *");
   }
 
   async function caso() {
@@ -133,7 +175,7 @@
     if (!c) { main.innerHTML = `<a class="back" href="./#implementaciones">← Volver</a><h1>No encontré esa implementación</h1>`; return; }
     document.title = `${c.nombre} · ${perfil.nombre || "Portfolio"}`;
     const flujo = (c.flujo || []).length ? `<ol class="flujo" aria-label="Flujo">${c.flujo.map((n, i) =>
-      `<li><div class="nodo"><b>${String(i + 1).padStart(2, "0")}</b>${esc(n)}</div>${i < c.flujo.length - 1 ? '<span class="flecha" aria-hidden="true">→</span>' : ""}</li>`).join("")}</ol>` : "";
+      `<li style="--i:${i}"><div class="nodo"><b>${String(i + 1).padStart(2, "0")}</b>${esc(n)}</div>${i < c.flujo.length - 1 ? '<span class="flecha" aria-hidden="true">→</span>' : ""}</li>`).join("")}</ol>` : "";
     const modulos = (c.modulos || []).length ? `<div class="modulos">${c.modulos.map((m) =>
       `<div class="bloque"><h2>${esc(m.nombre)}</h2><p>${esc(m.texto)}</p></div>`).join("")}</div>` : "";
     main.innerHTML = `
@@ -148,6 +190,7 @@
         <div class="bloque"><h2>Resultado</h2><p>${esc(c.resultado)}</p></div>
       </div>
       ${chips(c.stack)}`;
+    revelar(".flujo, .modulos .bloque, .bloques .bloque");
   }
 
   document.body.dataset.page === "caso" ? caso() : home();
