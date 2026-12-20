@@ -130,6 +130,7 @@
 
     $("implementaciones").innerHTML = visibles(impl).map((c, i) => `
       <a class="case" href="caso.html?id=${encodeURIComponent(c.id)}">
+        ${c.miniatura ? `<img class="case__thumb" src="${esc(c.miniatura)}" alt="" loading="lazy" width="960" height="540">` : ""}
         <div class="case__meta"><span>case_file/${String(i + 1).padStart(3, "0")}</span><span class="case__cat">${esc(c.categoria)}</span></div>
         <h3>${esc(c.nombre)}</h3>
         <p class="case__sub">${esc(c.subtitulo)}</p>
@@ -178,19 +179,55 @@
       `<li style="--i:${i}"><div class="nodo"><b>${String(i + 1).padStart(2, "0")}</b>${esc(n)}</div>${i < c.flujo.length - 1 ? '<span class="flecha" aria-hidden="true">→</span>' : ""}</li>`).join("")}</ol>` : "";
     const modulos = (c.modulos || []).length ? `<div class="modulos">${c.modulos.map((m) =>
       `<div class="bloque"><h2>${esc(m.nombre)}</h2><p>${esc(m.texto)}</p></div>`).join("")}</div>` : "";
+    const imgs = c.imagenes || [];
+    const galeria = imgs.length ? `
+      <div class="galeria">
+        <button class="galeria__main" type="button" aria-label="Ver imagen ampliada">
+          <img src="${esc(imgs[0].src)}" alt="${esc(imgs[0].alt)}">
+          <span class="galeria__zoom mono">ampliar ⤢</span>
+        </button>
+        ${imgs.length > 1 ? `<div class="galeria__thumbs">${imgs.map((im, i) =>
+          `<button type="button" class="${i === 0 ? "is-on" : ""}" data-i="${i}" aria-label="Imagen ${i + 1}"><img src="${esc(im.src)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
+      </div>` : "";
     main.innerHTML = `
       <a class="back" href="./#implementaciones">← Volver a implementaciones</a>
-      <h1>${esc(c.nombre)}</h1>
-      <p class="caso__sub">${esc(c.subtitulo)}</p>
-      <p class="caso__resumen">${esc(c.resumen)}</p>
+      <div class="caso__top${imgs.length ? "" : " caso__top--solo"}">
+        ${galeria}
+        <div class="caso__info">
+          <div class="caso__titulo">
+            ${c.icono ? `<img class="caso__icono" src="${esc(c.icono)}" alt="" width="56" height="56">` : ""}
+            <h1>${esc(c.nombre)}</h1>
+          </div>
+          <p class="caso__sub">${esc(c.subtitulo)}</p>
+          <p class="caso__resumen">${esc(c.resumen)}</p>
+          ${c.impacto ? `<p class="case__impact">impacto: ${esc(c.impacto)}</p>` : ""}
+          ${chips(c.stack)}
+        </div>
+      </div>
       ${flujo}${modulos}
       <div class="bloques">
         <div class="bloque"><h2>Problema</h2><p>${esc(c.problema)}</p></div>
         <div class="bloque"><h2>Solución</h2><p>${esc(c.solucion)}</p></div>
         <div class="bloque"><h2>Resultado</h2><p>${esc(c.resultado)}</p></div>
       </div>
-      ${chips(c.stack)}`;
-    revelar(".flujo, .modulos .bloque, .bloques .bloque");
+      <dialog class="lightbox" aria-label="Imagen ampliada"><img alt=""><span class="mono">cerrar ✕</span></dialog>`;
+
+    if (imgs.length) {
+      const mainImg = main.querySelector(".galeria__main img");
+      const dlg = main.querySelector(".lightbox");
+      let actual = 0;
+      main.querySelectorAll(".galeria__thumbs button").forEach((b) => b.addEventListener("click", () => {
+        actual = Number(b.dataset.i);
+        mainImg.src = imgs[actual].src; mainImg.alt = imgs[actual].alt;
+        main.querySelectorAll(".galeria__thumbs button").forEach((x) => x.classList.toggle("is-on", x === b));
+      }));
+      main.querySelector(".galeria__main").addEventListener("click", () => {
+        const im = dlg.querySelector("img"); im.src = imgs[actual].src; im.alt = imgs[actual].alt;
+        dlg.showModal();
+      });
+      dlg.addEventListener("click", () => dlg.close());
+    }
+    revelar(".caso__top, .flujo, .modulos .bloque, .bloques .bloque");
   }
 
   document.body.dataset.page === "caso" ? caso() : home();

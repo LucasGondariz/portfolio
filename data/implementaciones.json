@@ -26,7 +26,15 @@
       "Aviso en Telegram / Discord",
       "Ticket en GLPI con un clic"
     ],
-    "modulos": []
+    "modulos": [],
+    "miniatura": "assets/img/thumb-meribot.jpg",
+    "icono": "assets/img/meribot-avatar.png",
+    "imagenes": [
+      {
+        "src": "assets/img/meribot-telegram.png",
+        "alt": "Alertas de Meribot en Telegram, con datos de sitios anonimizados"
+      }
+    ]
   },
   {
     "id": "merichat",
@@ -54,7 +62,15 @@
       "Zabbix + historial de alertas",
       "Respuesta o informe"
     ],
-    "modulos": []
+    "modulos": [],
+    "miniatura": "assets/img/thumb-merichat.jpg",
+    "icono": "assets/img/merichat-avatar.jpg",
+    "imagenes": [
+      {
+        "src": "assets/img/merichat.jpg",
+        "alt": "Consulta a MeriChat sobre el estado de una sucursal, con nombres anonimizados"
+      }
+    ]
   },
   {
     "id": "meriwa",
@@ -80,7 +96,15 @@
       "Estado en Zabbix",
       "Resumen y pedido de asistencia"
     ],
-    "modulos": []
+    "modulos": [],
+    "miniatura": "assets/img/thumb-meriwa.jpg",
+    "icono": "assets/img/meribot-avatar.png",
+    "imagenes": [
+      {
+        "src": "assets/img/meriwa.jpg",
+        "alt": "Informe del estado de una sucursal enviado por MeriWA, con el nombre anonimizado"
+      }
+    ]
   },
   {
     "id": "meriboard",
@@ -113,6 +137,22 @@
       {
         "nombre": "Seguimiento de CRQ",
         "texto": "Control de los cambios programados informados por los proveedores."
+      }
+    ],
+    "miniatura": "assets/img/thumb-meriboard.jpg",
+    "icono": "",
+    "imagenes": [
+      {
+        "src": "assets/img/meriboard-meristats.jpg",
+        "alt": "MeriStats: análisis de alertas con IA y consumo de tokens"
+      },
+      {
+        "src": "assets/img/meriboard-glpi.jpg",
+        "alt": "GLPI Metrics: volumetría de tickets y cumplimiento de SLA"
+      },
+      {
+        "src": "assets/img/meriboard-tickets.jpg",
+        "alt": "Detalle de tickets con los títulos anonimizados"
       }
     ]
   }
