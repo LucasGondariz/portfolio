@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucas Gondariz · Supervisor de NOC</title>
+  <meta name="description" content="Supervisor de NOC. Monitoreo, automatización e IA aplicada a operaciones de red.">
+  <meta name="theme-color" content="#0B1220">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230B1220'/><circle cx='16' cy='16' r='6' fill='%2322C55E'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#implementaciones">Saltar al contenido</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand mono" href="#top"><span class="dot" aria-hidden="true"></span><span data-bind="marca"></span></a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#implementaciones">Implementaciones</a>
+        <a href="#logros">Logros</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="toplinks" data-slot="toplinks"></div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero__text">
+        <p class="badge mono" data-slot="badge" hidden></p>
+        <h1 data-bind="nombre"></h1>
+        <p class="hero__rol" data-bind="rol"></p>
+        <p class="hero__resumen" data-bind="resumen"></p>
+        <div class="hero__cta" data-slot="cta"></div>
+        <p class="hero__ubicacion mono" data-bind="ubicacion"></p>
+      </div>
+
+      <aside class="panel" aria-label="Indicadores de la operación">
+        <div class="panel__head mono">
+          <span><span class="dot dot--live" aria-hidden="true"></span>noc.status</span>
+          <span data-slot="clock"></span>
+        </div>
+        <ul class="kpis" data-slot="kpis"></ul>
+        <div class="log">
+          <div class="log__head mono">
+            <span>tail -f /var/log/noc</span>
+            <span class="log__tag">replay · eventos reales anonimizados</span>
+          </div>
+          <ol class="log__lines mono" data-slot="log" aria-live="off"></ol>
+        </div>
+      </aside>
+    </section>
+
+    <section id="implementaciones" class="section wrap">
+      <div class="section__head">
+        <p class="eyebrow mono">// implementaciones</p>
+        <h2>Lo que construí para el NOC</h2>
+      </div>
+      <div class="cases" data-slot="implementaciones"></div>
+    </section>
+
+    <section id="logros" class="section wrap">
+      <div class="section__head">
+        <p class="eyebrow mono">// logros</p>
+        <h2>Resultados</h2>
+      </div>
+      <ul class="logros" data-slot="logros"></ul>
+    </section>
+
+    <section id="experiencia" class="section wrap">
+      <div class="section__head">
+        <p class="eyebrow mono">// experiencia</p>
+        <h2>Experiencia</h2>
+      </div>
+      <ol class="timeline" data-slot="experiencia"></ol>
+      <p class="more" data-slot="cvlink"></p>
+    </section>
+
+    <section id="skills" class="section wrap">
+      <div class="section__head">
+        <p class="eyebrow mono">// skills</p>
+        <h2>Skills y formación</h2>
+      </div>
+      <div class="skills" data-slot="skills"></div>
+      <ul class="formacion" data-slot="formacion"></ul>
+    </section>
+
+    <section id="contacto" class="section wrap contacto">
+      <p class="eyebrow mono">// contacto</p>
+      <h2>¿Hablamos?</h2>
+      <p class="contacto__texto">Si tu equipo necesita ordenar la operación de un NOC o automatizarla, escribime.</p>
+      <div class="contacto__links" data-slot="contacto"></div>
+    </section>
+  </main>
+
+  <footer class="footer wrap mono">
+    <span>© <span data-slot="year"></span> <span data-bind="nombre"></span></span>
+    <a href="https://github.com/LucasGondariz/portfolio">Ver el código de esta web ↗</a>
+  </footer>
+
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

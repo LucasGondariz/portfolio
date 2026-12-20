@@ -1,0 +1,13 @@
+[
+  { "nivel": "OK", "servicio": "zabbix", "mensaje": "sucursal-042 WAN1 recuperado · latency=38ms" },
+  { "nivel": "WARN", "servicio": "sdwan", "mensaje": "sucursal-117 loss=7% > SLA 6%" },
+  { "nivel": "INFO", "servicio": "meribot", "mensaje": "alerta enriquecida · sitio, enlace y contactos" },
+  { "nivel": "OK", "servicio": "meribot", "mensaje": "ticket creado desde Telegram" },
+  { "nivel": "INFO", "servicio": "merichat", "mensaje": "consulta: estado del host core-01 · respuesta en menú" },
+  { "nivel": "WARN", "servicio": "zabbix", "mensaje": "sucursal-088 FortiGate sin respuesta ICMP" },
+  { "nivel": "INFO", "servicio": "meriwa", "mensaje": "cliente consultó el estado de su sitio" },
+  { "nivel": "CRIT", "servicio": "carrier", "mensaje": "caída masiva · 200 alertas en 3 min" },
+  { "nivel": "OK", "servicio": "meribot", "mensaje": "modo tormenta · 200 alertas → 1 resumen" },
+  { "nivel": "INFO", "servicio": "meriboard", "mensaje": "CRQ de proveedor registrado · ventana 02:00" },
+  { "nivel": "OK", "servicio": "zabbix", "mensaje": "sucursal-088 normalizada" }
+]
