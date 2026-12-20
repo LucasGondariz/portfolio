@@ -227,7 +227,7 @@
       });
       dlg.addEventListener("click", () => dlg.close());
     }
-    revelar(".caso__top, .flujo, .modulos .bloque, .bloques .bloque");
+    revelar(".flujo, .modulos .bloque, .bloques .bloque");
   }
 
   document.body.dataset.page === "caso" ? caso() : home();
