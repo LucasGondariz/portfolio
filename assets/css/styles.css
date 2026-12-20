@@ -57,7 +57,7 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 .hero__rol { color: var(--ok); font-weight: 600; font-size: 18px; margin: 12px 0 0; }
 .hero__resumen { color: var(--muted); font-size: 18px; max-width: 540px; margin: 16px 0 0; }
 .hero__ubicacion { color: var(--muted); font-size: 13px; margin: 22px 0 0; }
-.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
 
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--border); background: var(--surface); color: var(--text); transition: transform .15s, border-color .15s, background .15s; }
 .btn:hover { transform: translateY(-2px); border-color: #334155; }
@@ -141,7 +141,7 @@ h1, h2, h3 { line-height: 1.15; margin: 0; }
 /* Contacto */
 .contacto { text-align: center; padding: 72px 0; }
 .contacto__texto { color: var(--muted); font-size: 18px; margin: 12px auto 28px; max-width: 560px; }
-.contacto__links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.contacto__links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
 
 .footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 28px 0 40px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
 .footer a { color: var(--muted); }
