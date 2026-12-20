@@ -5,15 +5,15 @@
     "hero": true,
     "titulo": "Tiempo de gestión por ticket",
     "cifra": "1 h → 15 min",
-    "texto": "Reduje el tiempo promedio de gestión por ticket de 1 hora a 15 minutos, combinando mejora de procesos, dashboards operativos, aviso automático de alertas nuevas y documentación ordenada."
+    "texto": "Reduje el tiempo promedio de gestión por ticket de 1 hora a 15 minutos mediante mejora de procesos, dashboards operativos, avisos automáticos de alertas nuevas y documentación estandarizada."
   },
   {
     "orden": 2,
     "publicado": true,
     "hero": true,
-    "titulo": "Tickets en un clic",
+    "titulo": "Alta de tickets desde la alerta",
     "cifra": "1 clic",
-    "texto": "Los operadores generan el ticket desde la propia alerta, sin carga manual."
+    "texto": "Los operadores generan el ticket desde la propia notificación, sin carga manual."
   },
   {
     "orden": 3,

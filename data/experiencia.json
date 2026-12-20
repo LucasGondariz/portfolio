@@ -14,19 +14,19 @@
       },
       {
         "titulo": "Monitoreo",
-        "texto": "Armado de dashboards en Zabbix, alta de equipos, desarrollo de templates y configuración de triggers y alertas para una red multi-sucursal."
+        "texto": "Implementación de dashboards en Zabbix, alta de equipos, desarrollo de templates y configuración de triggers y alertas para una red multi-sucursal."
       },
       {
         "titulo": "Operación",
-        "texto": "Diseño de procesos, escalamientos y operatoria del NOC para un importante cliente bancario, con estandarización de procedimientos y documentación técnica."
+        "texto": "Diseño de procesos, escalamientos y operatoria del NOC para un cliente del sector bancario, con estandarización de procedimientos y documentación técnica."
       },
       {
         "titulo": "Transición operativa",
-        "texto": "Coordiné la adopción de la nueva plataforma de gestión de incidentes de un banco internacional junto a su equipo regional: migración de las alertas críticas desde Opsgenie, reorganización de las bandejas de la ticketera, procesos y tiempos por bandeja, nueva matriz de escalamiento y reorganización de las guardias."
+        "texto": "Coordiné la adopción de la nueva plataforma de gestión de incidentes de un banco internacional junto a su equipo regional: migración de las alertas críticas desde Opsgenie, rediseño de las bandejas de la ticketera con sus procesos y tiempos, nueva matriz de escalamiento y reorganización de las guardias."
       },
       {
         "titulo": "Reportes",
-        "texto": "Reportes diarios (incidentes abiertos por grupo y tiempos de respuesta) y mensuales para el cliente (cumplimiento de SLA y resúmenes)."
+        "texto": "Elaboración de reportes diarios (incidentes abiertos por grupo y tiempos de respuesta) y mensuales para el cliente (cumplimiento de SLA y resúmenes de gestión)."
       }
     ],
     "stack": [
@@ -49,15 +49,15 @@
     "logros": [
       {
         "titulo": "Incidentes",
-        "texto": "Análisis, monitoreo y resolución proactiva y reactiva de fallas; detección, seguimiento y escalamiento de incidentes."
+        "texto": "Monitoreo, análisis y resolución proactiva y reactiva de fallas; detección, seguimiento y escalamiento de incidentes."
       },
       {
         "titulo": "Proveedores",
-        "texto": "Comunicación continua con proveedores de telecomunicaciones."
+        "texto": "Coordinación continua con proveedores de telecomunicaciones."
       },
       {
         "titulo": "Equipos",
-        "texto": "Gestión básica de equipos Cisco y ABM de equipos en base de datos."
+        "texto": "Gestión básica de equipos Cisco y altas, bajas y modificaciones de equipos en el inventario."
       }
     ],
     "stack": [
