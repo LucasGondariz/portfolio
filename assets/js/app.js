@@ -31,6 +31,7 @@
     const badge = $("badge");
     if (badge && p.badge) { badge.textContent = p.badge; badge.hidden = false; }
     if (p.resumen_corto) document.body.classList.add("has-corto");
+    if (p.rol_corto) document.body.classList.add("has-rol-corto");
 
     const links = [
       p.linkedin && `<a href="${esc(p.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>`,
@@ -120,6 +121,35 @@
     }));
   }
 
+  // Indicador del carrusel de implementaciones (solo se ve en celular)
+  function carrusel() {
+    const pista = $("implementaciones"), nav = $("carrusel");
+    if (!pista || !nav) return;
+    const cards = [...pista.querySelectorAll(".case")];
+    if (cards.length < 2) return;
+    nav.innerHTML = `<div class="carrusel__dots">${cards.map((c, i) =>
+      `<button type="button" aria-label="Ver ${esc(c.querySelector("h3").textContent)}"></button>`).join("")}</div>
+      <span class="carrusel__num mono"><b>1</b> / ${cards.length}</span>`;
+    const dots = [...nav.querySelectorAll("button")], num = nav.querySelector("b");
+    let actual = -1;
+    const marcar = () => {
+      const centro = pista.scrollLeft + pista.clientWidth / 2;
+      let i = 0, mejor = Infinity;
+      cards.forEach((c, k) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - centro); if (d < mejor) { mejor = d; i = k; } });
+      if (i === actual) return;
+      actual = i;
+      dots.forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false"));
+      num.textContent = i + 1;
+    };
+    let raf = 0;
+    pista.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(marcar); }, { passive: true });
+    dots.forEach((d, k) => d.addEventListener("click", () => {
+      const c = cards[k];
+      pista.scrollTo({ left: c.offsetLeft - (pista.clientWidth - c.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
+    }));
+    marcar();
+  }
+
   async function home() {
     const [perfil, impl, logros, exp, skills, eventos] = await Promise.all([
       cargar("perfil", {}), cargar("implementaciones", []), cargar("logros", []),
@@ -131,8 +161,7 @@
     const ls = visibles(logros);
     $("kpis").innerHTML = ls.filter((l) => l.hero).slice(0, 3)
       .map((l, i) => `<li style="--i:${i}"><strong>${esc(l.cifra)}</strong><span>${esc(l.titulo)}</span></li>`).join("");
-    logReplay(eventos);
-    redFondo();
+    if (!esMobile()) { logReplay(eventos); redFondo(); }
 
     $("implementaciones").innerHTML = visibles(impl).map((c, i) => `
       <a class="case" href="caso.html?id=${encodeURIComponent(c.id)}">
@@ -145,6 +174,8 @@
         ${chips(c.stack, 3)}
         <span class="case__open">Abrir →</span>
       </a>`).join("");
+
+    carrusel();
 
     $("logros").innerHTML = ls.map((l) => `
       <li><strong>${esc(l.cifra)}</strong><h3>${esc(l.titulo)}</h3><p>${esc(l.texto)}</p></li>`).join("");

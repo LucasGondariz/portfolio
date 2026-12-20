@@ -9,7 +9,7 @@ Todo el contenido está en `data/`. La web lee esos archivos al abrirse; no hace
 
 | Archivo | Qué tiene |
 | --- | --- |
-| `data/perfil.json` | Nombre, rol, resumen (y `resumen_corto` para celulares), badge de estado, email, LinkedIn, GitHub, CV |
+| `data/perfil.json` | Nombre, rol, resumen (y `rol_corto` / `resumen_corto` para celulares), badge de estado, email, LinkedIn, GitHub, CV |
 | `data/implementaciones.json` | Las tarjetas de implementaciones y su página de detalle |
 | `data/logros.json` | Logros con cifra (`hero: true` los muestra en el panel del inicio) |
 | `data/experiencia.json` | Puestos, con sus logros y tecnologías |

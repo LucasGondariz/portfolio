@@ -42,7 +42,8 @@
       <div class="hero__text">
         <p class="badge mono" data-slot="badge" hidden></p>
         <h1 data-bind="nombre"></h1>
-        <p class="hero__rol" data-bind="rol"></p>
+        <p class="hero__rol hero__rol--largo" data-bind="rol"></p>
+        <p class="hero__rol hero__rol--corto" data-bind="rol_corto"></p>
         <p class="hero__resumen hero__resumen--largo" data-bind="resumen"></p>
         <p class="hero__resumen hero__resumen--corto" data-bind="resumen_corto"></p>
         <div class="hero__cta" data-slot="cta"></div>
@@ -69,9 +70,9 @@
       <div class="section__head">
         <p class="eyebrow mono">// implementaciones</p>
         <h2>Soluciones que diseñé para el NOC</h2>
-        <p class="swipe-hint mono" aria-hidden="true">deslizá para ver más →</p>
       </div>
       <div class="cases" data-slot="implementaciones"></div>
+      <div class="carrusel" data-slot="carrusel" aria-label="Posición en el carrusel"></div>
     </section>
 
     <section id="logros" class="section wrap">
