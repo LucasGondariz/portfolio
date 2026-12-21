@@ -28,13 +28,44 @@
     ],
     "modulos": [],
     "miniatura": "assets/img/thumb-meribot.jpg",
+    "miniatura_viva": {
+      "titulo": "Meribot Alertas",
+      "alerta": "sucursal-042 · enlace principal caído",
+      "detalle": "Criticidad alta · sitio y proveedor adjuntos",
+      "boton": "Crear ticket",
+      "resultado": "Ticket #712 creado · en pendiente"
+    },
     "icono": "assets/img/meribot-avatar.png",
     "imagenes": [
       {
         "src": "assets/img/meribot-telegram.png",
         "alt": "Alertas de Meribot en Telegram, con datos de sitios anonimizados"
       }
-    ]
+    ],
+    "comparacion": {
+      "publicado": false,
+      "titulo": "Alta de un ticket",
+      "antes": {
+        "etiqueta": "A mano",
+        "cifra": "6 pasos",
+        "pasos": [
+          "Ver la alerta en Zabbix",
+          "Buscar sitio y enlace afectado",
+          "Copiar los datos del equipo",
+          "Abrir GLPI",
+          "Completar el formulario",
+          "Asignar y guardar"
+        ]
+      },
+      "despues": {
+        "etiqueta": "Con Meribot",
+        "cifra": "1 clic",
+        "pasos": [
+          "Llega la alerta con el contexto armado",
+          "Tocar «Crear ticket»"
+        ]
+      }
+    }
   },
   {
     "id": "merichat",

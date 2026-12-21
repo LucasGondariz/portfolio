@@ -3,7 +3,7 @@
     "orden": 1,
     "publicado": true,
     "hero": true,
-    "titulo": "Tiempo de gestión por ticket",
+    "titulo": "Reducción del tiempo de gestión por ticket",
     "cifra": "1 h → 15 min",
     "texto": "Reduje el tiempo promedio de gestión por ticket de 1 hora a 15 minutos mediante mejora de procesos, dashboards operativos, avisos automáticos de alertas nuevas y documentación estandarizada."
   },
@@ -11,7 +11,7 @@
     "orden": 2,
     "publicado": true,
     "hero": true,
-    "titulo": "Alta de tickets desde la alerta",
+    "titulo": "Alta de tickets desde la propia alerta",
     "cifra": "1 clic",
     "texto": "Los operadores generan el ticket desde la propia notificación, sin carga manual."
   },
@@ -19,8 +19,8 @@
     "orden": 3,
     "publicado": true,
     "hero": true,
-    "titulo": "Operación continua",
-    "cifra": "24/7 · 2 clientes",
+    "titulo": "Operación continua para 2 clientes",
+    "cifra": "24/7",
     "texto": "Coordino guardias 24/7 para dos clientes del sector bancario."
   }
 ]

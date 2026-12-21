@@ -5,11 +5,22 @@
   const visibles = (arr) => (arr || []).filter((x) => x.publicado !== false).sort((a, b) => (a.orden ?? 99) - (b.orden ?? 99));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Versión de la web (la pone el workflow). Sirve para guardar los datos por sesión sin mezclar versiones.
+  const VER = (document.currentScript && new URL(document.currentScript.src).searchParams.get("v")) || "dev";
+  const memo = {
+    get(k) { try { const v = sessionStorage.getItem(`pf:${VER}:${k}`); return v ? JSON.parse(v) : null; } catch { return null; } },
+    set(k, v) { try { sessionStorage.setItem(`pf:${VER}:${k}`, JSON.stringify(v)); } catch { /* sin almacenamiento */ } },
+  };
+
   async function cargar(nombre, porDefecto) {
+    const guardado = memo.get(nombre);
+    if (guardado) return guardado;
     try {
       const r = await fetch(`data/${nombre}.json`, { cache: "no-cache" });
       if (!r.ok) throw new Error(r.status);
-      return await r.json();
+      const datos = await r.json();
+      memo.set(nombre, datos);
+      return datos;
     } catch (e) {
       console.error(`No se pudo leer data/${nombre}.json`, e);
       return porDefecto;
@@ -121,6 +132,134 @@
     }));
   }
 
+  // Barra de progreso de lectura bajo la barra superior
+  function progreso() {
+    const el = document.querySelector(".progreso");
+    if (!el) return;
+    const upd = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      el.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    };
+    addEventListener("scroll", upd, { passive: true });
+    addEventListener("resize", upd);
+    upd();
+  }
+
+  // Miniatura animada (recreación) para la tarjeta que la tenga en los datos
+  const miniaturaViva = (m) => `<div class="case__thumb case__live" aria-hidden="true">
+      <div class="live__hd"><i>${esc((m.titulo || "M")[0])}</i>${esc(m.titulo)}<small>· recreación</small></div>
+      <div class="live__msgs">
+        <div class="live__bub live__b1"><b>${esc((m.titulo || "").split(" ")[0])}</b><span class="live__dot live__dot--alerta"></span>${esc(m.alerta)}<span class="live__ctx">${esc(m.detalle)}</span><span class="live__btn">${esc(m.boton)}</span></div>
+        <div class="live__bub live__b2"><b>${esc((m.titulo || "").split(" ")[0])}</b><span class="live__dot"></span>${esc(m.resultado)}</div>
+      </div>
+    </div>`;
+
+  // Transición tarjeta → caso: la imagen de la tarjeta se vuelve el encabezado del caso (View Transitions)
+  function transicionCasos(impl) {
+    const pista = $("implementaciones");
+    pista.addEventListener("click", (e) => {
+      const a = e.target.closest("a.case");
+      if (!a) return;
+      pista.querySelectorAll(".case__thumb").forEach((t) => (t.style.viewTransitionName = ""));
+      const t = a.querySelector(".case__thumb");
+      if (t) t.style.viewTransitionName = "caso-img";
+      try { sessionStorage.setItem("pf:vt", a.dataset.id); } catch { /* nada */ }
+    });
+    // Precarga la primera imagen de cada caso cuando la sección aparece, para que la transición llegue con la imagen lista
+    const sec = document.getElementById("implementaciones");
+    if (sec && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => {
+        if (!es.some((x) => x.isIntersecting)) return;
+        io.disconnect();
+        impl.forEach((c) => { if ((c.imagenes || [])[0]) new Image().src = c.imagenes[0].src; });
+      }, { rootMargin: "200px" });
+      io.observe(sec);
+    }
+  }
+
+  // Al volver de un caso, la imagen vuelve a su tarjeta
+  addEventListener("pagereveal", (e) => {
+    document.querySelectorAll(".case__thumb").forEach((t) => (t.style.viewTransitionName = ""));
+    if (!e.viewTransition || document.body.dataset.page === "caso") return;
+    let id = null;
+    try { id = sessionStorage.getItem("pf:vt"); } catch { /* nada */ }
+    const a = id && document.querySelector(`a.case[data-id="${CSS.escape(id)}"]`);
+    const t = a && a.querySelector(".case__thumb");
+    if (!t) return;
+    a.classList.add("is-in");
+    const pista = a.parentElement;
+    if (pista.scrollWidth > pista.clientWidth) pista.scrollLeft = a.offsetLeft - (pista.clientWidth - a.offsetWidth) / 2;
+    t.style.viewTransitionName = "caso-img";
+    e.viewTransition.finished.finally(() => (t.style.viewTransitionName = ""));
+  });
+
+  // Experiencia: una línea une los trabajos y avanza con el scroll
+  function lineaTiempo() {
+    const ol = $("experiencia");
+    if (!ol) return;
+    const jobs = [...ol.querySelectorAll(".job")];
+    if (!jobs.length) return;
+    ol.classList.add("timeline--viva");
+    if (reduceMotion) { ol.style.setProperty("--fill", "100000px"); jobs.forEach((j) => j.classList.add("is-lit")); return; }
+    const upd = () => {
+      const h = Math.max(0, innerHeight * 0.65 - ol.getBoundingClientRect().top - 24);
+      ol.style.setProperty("--fill", `${Math.round(h)}px`);
+      jobs.forEach((j) => j.classList.toggle("is-lit", j.offsetTop + 30 <= h + 24));
+    };
+    addEventListener("scroll", upd, { passive: true });
+    addEventListener("resize", upd);
+    upd();
+  }
+
+  // Caso: el flujo se recorre paso a paso, como un dato que viaja de una caja a la otra
+  function flujoVivo() {
+    const ol = document.querySelector(".flujo");
+    if (!ol || reduceMotion) return;
+    const lis = [...ol.children], PASO = 1300;
+    let timers = [];
+    const ciclo = () => {
+      lis.forEach((l) => { l.classList.remove("is-on"); const f = l.querySelector(".flecha"); if (f) f.classList.remove("go"); });
+      lis.forEach((l, k) => {
+        timers.push(setTimeout(() => l.classList.add("is-on"), 200 + k * PASO));
+        const f = l.querySelector(".flecha");
+        if (f) timers.push(setTimeout(() => { void f.offsetWidth; f.classList.add("go"); }, 200 + k * PASO + 450));
+      });
+    };
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      ciclo();
+      timers.push(setInterval(ciclo, lis.length * PASO + 1800));
+    }, { threshold: 0.3 });
+    io.observe(ol);
+  }
+
+  // Caso: comparación antes / después (solo si está publicada en los datos)
+  function comparacion(cmp) {
+    if (!cmp || cmp.publicado === false || !cmp.antes || !cmp.despues) return "";
+    const lista = (l, cls) => `<div class="comp__wrap comp__wrap--${cls}"><ol>${(l.pasos || []).map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ol></div>`;
+    return `<section class="comp" aria-label="Antes y después">
+      <p class="eyebrow mono">// antes y después</p>
+      <h2>${esc(cmp.titulo)}</h2>
+      <div class="comp__seg" role="group" aria-label="Comparar">
+        <button type="button" aria-pressed="true" data-m="antes">${esc(cmp.antes.etiqueta)}</button>
+        <button type="button" aria-pressed="false" data-m="despues">${esc(cmp.despues.etiqueta)}</button>
+      </div>
+      <p class="comp__cifra mono" aria-live="polite">${esc(cmp.antes.cifra)}</p>
+      ${lista(cmp.antes, "antes")}${lista(cmp.despues, "despues")}
+    </section>`;
+  }
+  function comparacionEventos(main, cmp) {
+    const sec = main.querySelector(".comp");
+    if (!sec) return;
+    sec.querySelectorAll(".comp__seg button").forEach((b) => b.addEventListener("click", () => {
+      const desp = b.dataset.m === "despues";
+      sec.classList.toggle("is-despues", desp);
+      sec.querySelectorAll(".comp__seg button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      sec.querySelector(".comp__cifra").textContent = desp ? cmp.despues.cifra : cmp.antes.cifra;
+    }));
+  }
+
   // Indicador del carrusel de implementaciones (solo se ve en celular)
   function carrusel() {
     const pista = $("implementaciones"), nav = $("carrusel");
@@ -164,8 +303,8 @@
     if (!esMobile()) { logReplay(eventos); redFondo(); }
 
     $("implementaciones").innerHTML = visibles(impl).map((c, i) => `
-      <a class="case" href="caso.html?id=${encodeURIComponent(c.id)}">
-        ${c.miniatura ? `<img class="case__thumb" src="${esc(c.miniatura)}" alt="" loading="lazy" width="960" height="540">` : ""}
+      <a class="case" href="caso.html?id=${encodeURIComponent(c.id)}" data-id="${esc(c.id)}">
+        ${c.miniatura_viva ? miniaturaViva(c.miniatura_viva) : c.miniatura ? `<img class="case__thumb" src="${esc(c.miniatura)}" alt="" loading="lazy" width="960" height="540">` : ""}
         <div class="case__meta"><span>case_file/${String(i + 1).padStart(3, "0")}</span><span class="case__cat">${esc(c.categoria)}</span></div>
         <h3>${esc(c.nombre)}</h3>
         <p class="case__sub">${esc(c.subtitulo)}</p>
@@ -176,6 +315,7 @@
       </a>`).join("");
 
     carrusel();
+    transicionCasos(visibles(impl));
 
     $("logros").innerHTML = ls.map((l) => `
       <li><strong>${esc(l.cifra)}</strong><h3>${esc(l.titulo)}</h3><p>${esc(l.texto)}</p></li>`).join("");
@@ -201,6 +341,8 @@
     }).join("");
 
     brillo();
+    lineaTiempo();
+    progreso();
     revelar(".section__head, .case, .logros li, .job, .skill, .formacion li, .contacto > *");
   }
 
@@ -241,7 +383,7 @@
           ${chips(c.stack)}
         </div>
       </div>
-      ${flujo}${modulos}
+      ${comparacion(c.comparacion)}${flujo}${modulos}
       <div class="bloques">
         <div class="bloque"><h2>Problema</h2><p>${esc(c.problema)}</p></div>
         <div class="bloque"><h2>Solución</h2><p>${esc(c.solucion)}</p></div>
@@ -264,7 +406,10 @@
       });
       dlg.addEventListener("click", () => dlg.close());
     }
-    revelar(".flujo, .modulos .bloque, .bloques .bloque");
+    comparacionEventos(main, c.comparacion);
+    flujoVivo();
+    progreso();
+    revelar(".comp, .flujo, .modulos .bloque, .bloques .bloque");
   }
 
   document.body.dataset.page === "caso" ? caso() : home();

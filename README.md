@@ -43,3 +43,8 @@ python -m http.server 8000
 ```
 
 y abrí http://localhost:8000 (abrir el `index.html` con doble clic no carga los JSON).
+
+## Campos opcionales de una implementación
+
+- `miniatura_viva`: en lugar de la imagen, la tarjeta muestra una recreación animada (título, alerta, detalle, botón y resultado).
+- `comparacion`: bloque "antes y después" en la página del caso. Se muestra solo si tiene `"publicado": true`.
