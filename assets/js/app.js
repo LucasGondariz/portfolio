@@ -157,9 +157,9 @@
     upd();
   }
 
-  // Miniatura animada (recreación) para la tarjeta que la tenga en los datos
+  // Miniatura animada para la tarjeta que la tenga en los datos
   const miniaturaViva = (m) => `<div class="case__thumb case__live" aria-hidden="true">
-      <div class="live__hd"><i>${esc((m.titulo || "M")[0])}</i>${esc(m.titulo)}<small>· recreación</small></div>
+      <div class="live__hd"><i>${esc((m.titulo || "M")[0])}</i>${esc(m.titulo)}</div>
       <div class="live__msgs">
         <div class="live__bub live__b1"><b>${esc((m.titulo || "").split(" ")[0])}</b><span class="live__dot live__dot--alerta"></span>${esc(m.alerta)}<span class="live__ctx">${esc(m.detalle)}</span><span class="live__btn">${esc(m.boton)}</span></div>
         <div class="live__bub live__b2"><b>${esc((m.titulo || "").split(" ")[0])}</b><span class="live__dot"></span>${esc(m.resultado)}</div>
