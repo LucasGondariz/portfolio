@@ -7,6 +7,18 @@
 
   // Versión de la web (la pone el workflow). Sirve para guardar los datos por sesión sin mezclar versiones.
   const VER = (document.currentScript && new URL(document.currentScript.src).searchParams.get("v")) || "dev";
+  // Si el navegador mostró una página guardada de una versión anterior, recarga una vez la última
+  if (/^[0-9a-f]{7}$/.test(VER)) {
+    fetch("version.txt", { cache: "no-store" }).then((r) => (r.ok ? r.text() : "")).then((t) => {
+      const nueva = t.trim();
+      if (!/^[0-9a-f]{7}$/.test(nueva) || nueva === VER) return;
+      try { if (sessionStorage.getItem(`pf:recarga:${nueva}`)) return; sessionStorage.setItem(`pf:recarga:${nueva}`, "1"); } catch { return; }
+      const u = new URL(location.href);
+      u.searchParams.set("v", nueva);
+      location.replace(u.toString());
+    }).catch(() => {});
+  }
+
   const memo = {
     get(k) { try { const v = sessionStorage.getItem(`pf:${VER}:${k}`); return v ? JSON.parse(v) : null; } catch { return null; } },
     set(k, v) { try { sessionStorage.setItem(`pf:${VER}:${k}`, JSON.stringify(v)); } catch { /* sin almacenamiento */ } },
