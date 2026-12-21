@@ -25,7 +25,7 @@ Público: recruiters y clientes. Tiene que entenderse en 30 segundos qué hace L
 - Movimiento suave y siempre respetando `prefers-reduced-motion`. La primera pantalla queda quieta; el movimiento va donde muestra trabajo:
   - Tarjeta → caso con View Transitions (la imagen de la tarjeta pasa a ser el encabezado del caso). Los datos se guardan por sesión para que el caso se dibuje antes del primer cuadro.
   - Miniatura viva: recreación animada en la tarjeta que tenga `miniatura_viva` en `implementaciones.json` (rotulada "recreación").
-  - Experiencia: línea que avanza con el scroll. Caso: el flujo se recorre paso a paso.
+  - Experiencia: línea de tiempo con fecha fija al costado y un haz que baja con el scroll (adaptado del Timeline de Aceternity UI, MIT). Caso: el flujo se recorre paso a paso.
   - Antes/después en el caso: campo `comparacion`; no se muestra mientras tenga `"publicado": false`.
   - Barra de progreso de lectura bajo la barra superior.
 

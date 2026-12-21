@@ -193,18 +193,27 @@
     e.viewTransition.finished.finally(() => (t.style.viewTransitionName = ""));
   });
 
-  // Experiencia: una línea une los trabajos y avanza con el scroll
+  // Experiencia: el haz baja por la línea siguiendo el scroll y enciende cada puesto al alcanzarlo
+  // (misma mecánica que el Timeline de Aceternity UI, sin React)
   function lineaTiempo() {
     const ol = $("experiencia");
     if (!ol) return;
     const jobs = [...ol.querySelectorAll(".job")];
     if (!jobs.length) return;
     ol.classList.add("timeline--viva");
-    if (reduceMotion) { ol.style.setProperty("--fill", "100000px"); jobs.forEach((j) => j.classList.add("is-lit")); return; }
+    if (reduceMotion) { ol.style.setProperty("--largo", `${jobs[jobs.length - 1].offsetTop + 5}px`); ol.style.setProperty("--beam", `${jobs[jobs.length - 1].offsetTop + 5}px`); jobs.forEach((j) => j.classList.add("is-lit")); return; }
+    const ultimo = jobs[jobs.length - 1];
     const upd = () => {
-      const h = Math.max(0, innerHeight * 0.65 - ol.getBoundingClientRect().top - 24);
-      ol.style.setProperty("--fill", `${Math.round(h)}px`);
-      jobs.forEach((j) => j.classList.toggle("is-lit", j.offsetTop + 30 <= h + 24));
+      const r = ol.getBoundingClientRect();
+      const largo = ultimo.offsetTop + 5;
+      ol.style.setProperty("--largo", `${largo}px`);
+      const fin = Math.max(0, Math.min(largo, innerHeight * 0.6 - r.top - 6));
+      ol.style.setProperty("--beam", `${Math.round(fin)}px`);
+      jobs.forEach((j) => {
+        const f = j.querySelector(".job__fecha");
+        const y = (f || j).getBoundingClientRect().top - r.top + 8;
+        j.classList.toggle("is-lit", y <= fin + 6);
+      });
     };
     addEventListener("scroll", upd, { passive: true });
     addEventListener("resize", upd);
